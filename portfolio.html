@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Varun Kanuganti — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a25;
+    --accent: #00f5a0;
+    --accent2: #00c9ff;
+    --text: #f0f0f0;
+    --muted: #8888aa;
+    --border: rgba(255,255,255,0.08);
+    --card: rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(0,245,160,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,201,255,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.15;
+    background-image:
+      linear-gradient(rgba(0,245,160,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 750px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,245,160,0.1); border: 1px solid rgba(0,245,160,0.25);
+    color: var(--accent); padding: 0.4rem 1rem; border-radius: 100px;
+    font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 520px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #0a0a0f;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: all 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #00d488; transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    padding: 0.85rem 2rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; letter-spacing: -0.02em;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-visual {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 2;
+    color: var(--muted);
+  }
+  .code-line .kw { color: #c792ea; }
+  .code-line .fn { color: var(--accent2); }
+  .code-line .str { color: var(--accent); }
+  .code-line .cm { color: #546e7a; }
+  .code-line .num { color: #f78c6c; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(0,245,160,0.2); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: rgba(0,245,160,0.08); border: 1px solid rgba(0,245,160,0.15);
+    color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 100px;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  }
+
+  /* JOURNEY / EXPERIENCE */
+  .journey { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item { position: relative; padding-bottom: 3rem; padding-left: 2rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.35rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.05em;
+  }
+  .timeline-title {
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .timeline-desc { color: var(--muted); font-size: 0.95rem; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s; cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: rgba(0,201,255,0.3); transform: translateY(-4px); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0,245,160,0.15), rgba(0,201,255,0.15));
+    border: 1px solid rgba(0,245,160,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  }
+  .project-links { display: flex; gap: 0.75rem; }
+  .project-link {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .project-link:hover { color: var(--accent); border-color: rgba(0,245,160,0.3); }
+  .project-name {
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .project-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; flex: 1; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .project-tech span {
+    background: rgba(0,201,255,0.08); border: 1px solid rgba(0,201,255,0.15);
+    color: var(--accent2); padding: 0.2rem 0.65rem; border-radius: 100px;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--bg2); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; margin-bottom: 1rem;
+  }
+  .contact-title span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .contact-sub { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.85rem 1.5rem;
+    color: var(--text); text-decoration: none; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .contact-card:hover { border-color: rgba(0,245,160,0.3); color: var(--accent); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding: 5rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SVK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Internships &amp; SDE Roles</div>
+    <h1>Sai Varun<br><span>Kanuganti</span></h1>
+    <p class="hero-sub">
+      Computer Science student at SNIST, Hyderabad. Passionate about
+      Backend Development, Data Structures &amp; Algorithms, and building
+      efficient, scalable software.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">150+</div>
+        <div class="stat-label">DSA Problems Solved</div>
+      </div>
+      <div>
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Graduating Year</div>
+      </div>
+      <div>
+        <div class="stat-num">SDE</div>
+        <div class="stat-label">Target Role</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header">
+    <div class="section-tag">// 01 — About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Sai Varun Kanuganti</strong>, a B.Tech Computer Science student at <strong>Sreenidhi Institute of Science and Technology (SNIST)</strong>, Hyderabad.</p>
+      <p>I'm on a focused mission to become a <strong>Backend Software Developer</strong>. Every day I sharpen my problem-solving skills through DSA practice and deepen my understanding of Java and system design fundamentals.</p>
+      <p>Currently training intensively via <strong>Smart Interviews</strong> — one of the most rigorous coding programs in Hyderabad — to ensure I'm industry-ready by the time I graduate in 2026.</p>
+      <p>I believe in <strong>learning in public</strong> — sharing my progress, documenting my journey, and building a reputation through consistent, visible work.</p>
+    </div>
+    <div class="about-visual">
+      <div class="code-line"><span class="cm">// sai_varun.java</span></div>
+      <div class="code-line">&nbsp;</div>
+      <div class="code-line"><span class="kw">public class</span> <span class="fn">SaiVarun</span> {</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">String</span> college = <span class="str">"SNIST, Hyderabad"</span>;</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">String</span> batch = <span class="str">"2026"</span>;</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">String</span> goal = <span class="str">"SDE / Backend Dev"</span>;</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">int</span> dsaSolved = <span class="num">150</span>;</div>
+      <div class="code-line">&nbsp;</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">String</span>[] skills = {</div>
+      <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Java"</span>, <span class="str">"DSA"</span>, <span class="str">"OOP"</span>,</div>
+      <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Problem Solving"</span>, <span class="str">"Git"</span></div>
+      <div class="code-line">&nbsp;&nbsp;};</div>
+      <div class="code-line">&nbsp;</div>
+      <div class="code-line">&nbsp;&nbsp;<span class="kw">boolean</span> openToWork = <span class="num">true</span>;</div>
+      <div class="code-line">}</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">// 02 — Skills</div>
+    <h2 class="section-title">What I Work With</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java Development</div>
+      <div class="skill-tags">
+        <span class="tag">Java SE</span>
+        <span class="tag">OOP</span>
+        <span class="tag">Collections</span>
+        <span class="tag">Exception Handling</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Data Structures & Algorithms</div>
+      <div class="skill-tags">
+        <span class="tag">Arrays</span>
+        <span class="tag">Linked Lists</span>
+        <span class="tag">Trees</span>
+        <span class="tag">Graphs</span>
+        <span class="tag">Recursion</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">IntelliJ</span>
+        <span class="tag">LeetCode</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📚</div>
+      <div class="skill-name">Currently Learning</div>
+      <div class="skill-tags">
+        <span class="tag">Spring Boot</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">System Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="section-header">
+    <div class="section-tag">// 03 — Journey</div>
+    <h2 class="section-title">My Story So Far</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2022 — Present</div>
+      <div class="timeline-title">B.Tech — Computer Science & Engineering</div>
+      <div class="timeline-sub">Sreenidhi Institute of Science & Technology, Hyderabad</div>
+      <div class="timeline-desc">Pursuing a four-year degree with focus on software fundamentals, data structures, algorithms, and object-oriented programming.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 — Present</div>
+      <div class="timeline-title">DSA + Java Training</div>
+      <div class="timeline-sub">Smart Interviews, Hyderabad</div>
+      <div class="timeline-desc">Intensive hands-on training in Data Structures, Algorithms, and Java programming. Solved 150+ problems covering arrays, strings, trees, graphs, and dynamic programming.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2024 — Present</div>
+      <div class="timeline-title">Building in Public on LinkedIn</div>
+      <div class="timeline-sub">Learning & Documenting</div>
+      <div class="timeline-desc">Started sharing daily DSA problem breakdowns, coding learnings, and progress updates on LinkedIn to build visibility and accountability.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2025 — 2026</div>
+      <div class="timeline-title">Goal: SDE / Backend Developer</div>
+      <div class="timeline-sub">Target: Product-based company</div>
+      <div class="timeline-desc">Actively building projects in Java, deepening system design knowledge, and preparing for SDE interviews at product-based companies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">// 04 — Projects</div>
+    <h2 class="section-title">What I've Built</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📊</div>
+        <div class="project-links">
+          <a href="https://github.com/sai-varun-kanuganti" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">Student Grade Calculator</div>
+      <div class="project-desc">A Java console application that accepts student names and marks, computes averages, assigns letter grades, and outputs a clean pass/fail report. First solo project — clean, well-commented code.</div>
+      <div class="project-tech">
+        <span>Java</span><span>OOP</span><span>CLI</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🧩</div>
+        <div class="project-links">
+          <a href="https://github.com/sai-varun-kanuganti" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">DSA Problem Archive</div>
+      <div class="project-desc">A structured GitHub repository of 150+ solved DSA problems — organized by topic (arrays, trees, graphs, DP). Each solution includes a problem summary, approach, and time/space complexity.</div>
+      <div class="project-tech">
+        <span>Java</span><span>DSA</span><span>GitHub</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🚀</div>
+        <div class="project-links">
+          <a href="#" class="project-link">🔒</a>
+        </div>
+      </div>
+      <div class="project-name">Backend REST API — Coming Soon</div>
+      <div class="project-desc">Currently building a Spring Boot REST API project — a task management system with CRUD operations, MySQL database, and clean layered architecture. ETA: 60 days.</div>
+      <div class="project-tech">
+        <span>Spring Boot</span><span>MySQL</span><span>REST API</span><span>Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag" style="text-align:center;">// 05 — Contact</div>
+    <h2 class="contact-title">Let's <span>Connect</span></h2>
+    <p class="contact-sub">Open to internship opportunities, mentorship, and collaborations. If you're a recruiter or fellow developer — let's talk.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/sai-varun-kanuganti-1990a2342" class="contact-card" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/sai-varun-kanuganti" class="contact-card" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:saivarun@email.com" class="contact-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by Sai Varun Kanuganti &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Open to opportunities</p>
+</footer>
+
+</body>
+</html>
